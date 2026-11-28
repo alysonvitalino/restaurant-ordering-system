@@ -22,10 +22,12 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:convert": "vitest run --coverage",
     "dev": "tsx watch src/server.js",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node --env-file=.env dist/server.js"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
@@ -35,7 +37,12 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.112.4",
     "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/ui": "^5.1.0",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.0"
   }
 }
